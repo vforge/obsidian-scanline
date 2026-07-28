@@ -18,7 +18,7 @@ for (const field of ["version", "minAppVersion"]) {
 
 assert.equal(
   manifest.fundingUrl,
-  "https://buymeacoffee.com/vforge1",
+  "https://ko-fi.com/vforge",
   "manifest.json: fundingUrl must point to the Scanline support page",
 );
 
