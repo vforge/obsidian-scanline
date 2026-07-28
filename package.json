@@ -1,6 +1,6 @@
 {
   "name": "obsidian-scanline",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A terminal/TUI-inspired theme for Obsidian.",
   "license": "MIT",
   "scripts": {
