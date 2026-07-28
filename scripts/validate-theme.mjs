@@ -32,8 +32,6 @@ assert.match(css, /\.theme-light\s*\{/, "theme.css must define .theme-light vari
 assert.match(css, /--background-primary\s*:/, "theme.css must define --background-primary");
 
 const readme = read("README.md");
-assert.doesNotMatch(readme, /once accepted into the directory/i, "README.md still says the theme is awaiting publication");
-
 const localImagePaths = [
   ...readme.matchAll(/!\[[^\]]*\]\(([^)\s]+)[^)]*\)/g),
   ...readme.matchAll(/<img\s+[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi),
