@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 
 const read = (file) => readFileSync(file, "utf8");
 const manifest = JSON.parse(read("manifest.json"));
+const packageJson = JSON.parse(read("package.json"));
 const requiredManifestFields = ["name", "version", "minAppVersion", "author"];
 const semver = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
@@ -21,6 +22,9 @@ assert.equal(
   "https://ko-fi.com/vforge",
   "manifest.json: fundingUrl must point to the Scanline support page",
 );
+assert.equal(packageJson.version, manifest.version, "package.json and manifest.json versions must match");
+assert.equal(packageJson.license, "MIT", "package.json must declare the MIT license");
+assert.notEqual(packageJson.private, true, "package.json must remain publishable");
 
 for (const file of ["theme.css", "README.md", "LICENSE", "screenshot.png"]) {
   assert.ok(existsSync(file), `Missing required repository file: ${file}`);
