@@ -37,11 +37,9 @@ This validates the theme manifest, required assets, README image references, and
 
 ## Release
 
-1. Set the same new version in `manifest.json` and `package.json`.
-2. Run `npm ci && npm test`, commit the version bump, and create a matching tag (for example, `1.0.1`).
-3. Push the commit and tag: `git push origin main --follow-tags`.
+In GitHub, run **Actions → Publish next theme release → Run workflow** from `main`, then choose a patch, minor, or major version bump. The workflow validates the theme, updates `manifest.json`, `package.json`, and `package-lock.json`, commits the change, creates a matching tag, and publishes a GitHub release containing only `manifest.json` and `theme.css`—the files Obsidian installs.
 
-The release workflow re-runs validation and creates a GitHub release containing only `manifest.json` and `theme.css`—the files Obsidian installs.
+For a manual release, set the same new version in `manifest.json` and `package.json`, run `npm ci && npm test`, commit the change, and push a tag matching that version.
 
 ## No bullshit
 
