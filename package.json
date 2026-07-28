@@ -6,7 +6,8 @@
   "scripts": {
     "test": "npm run validate:theme && npm run validate:css",
     "validate:theme": "node scripts/validate-theme.mjs",
-    "validate:css": "stylelint theme.css"
+    "validate:css": "stylelint theme.css",
+    "bump:version": "node scripts/bump-version.mjs"
   },
   "devDependencies": {
     "stylelint": "^17.14.1"
