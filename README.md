@@ -23,8 +23,17 @@ Scanline is monospace-forward by design. It uses the first of these it finds on 
 
 ## Install
 
-- **Community themes**: Settings → Appearance → Themes → Manage → search for "Scanline" *(once accepted into the directory)*.
+- **Community themes**: Settings → Appearance → Themes → Manage → search for "Scanline".
 - **Manual**: copy `theme.css` and `manifest.json` into `<your vault>/.obsidian/themes/Scanline/`, then select Scanline under Settings → Appearance.
+
+## Validation
+
+```bash
+npm install
+npm test
+```
+
+This validates the theme manifest, required assets, README image references, and CSS syntax/common invalid properties. The same checks run on pushes and pull requests through GitHub Actions.
 
 ## No bullshit
 

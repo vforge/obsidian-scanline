@@ -1,3 +1,5 @@
 .DS_Store
 sample-vault/
 PLAN.md
+
+node_modules/
