@@ -35,6 +35,14 @@ npm test
 
 This validates the theme manifest, required assets, README image references, and CSS syntax/common invalid properties. The same checks run on pushes and pull requests through GitHub Actions.
 
+## Release
+
+1. Set the same new version in `manifest.json` and `package.json`.
+2. Run `npm ci && npm test`, commit the version bump, and create a matching tag (for example, `1.0.1`).
+3. Push the commit and tag: `git push origin main --follow-tags`.
+
+The release workflow re-runs validation and creates a GitHub release containing only `manifest.json` and `theme.css`—the files Obsidian installs.
+
 ## No bullshit
 
 A simple theme and nothing else: no telemetry, no custom plugin systems, no ads, no obfuscated code, no remote assets. Just a bit of CSS, written from scratch.

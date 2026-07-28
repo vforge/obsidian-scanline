@@ -1,0 +1,36 @@
+name: Release theme
+
+on:
+  push:
+    tags: ["*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Verify tag version
+        run: |
+          version="$(node --input-type=module -e 'import manifest from "./manifest.json" with { type: "json" }; process.stdout.write(manifest.version)')"
+          test "$GITHUB_REF_NAME" = "$version" || {
+            echo "Release tag ($GITHUB_REF_NAME) must match manifest.json version ($version)."
+            exit 1
+          }
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" manifest.json theme.css \
+            --title "Scanline $GITHUB_REF_NAME" \
+            --generate-notes
