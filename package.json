@@ -1,0 +1,14 @@
+{
+  "name": "obsidian-scanline",
+  "version": "1.0.0",
+  "description": "A terminal/TUI-inspired theme for Obsidian.",
+  "license": "MIT",
+  "scripts": {
+    "test": "npm run validate:theme && npm run validate:css",
+    "validate:theme": "node scripts/validate-theme.mjs",
+    "validate:css": "stylelint theme.css"
+  },
+  "devDependencies": {
+    "stylelint": "^17.14.1"
+  }
+}

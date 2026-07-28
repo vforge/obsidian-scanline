@@ -405,6 +405,7 @@ a:hover,
    ============================================================ */
 
 .markdown-preview-view code,
+.markdown-source-view.mod-cm6 .cm-inline-code,
 .cm-s-obsidian span.cm-inline-code {
   font-family: var(--font-monospace);
   font-size: 0.9em;
@@ -446,20 +447,32 @@ a:hover,
   opacity: 0.4;
 }
 
-/* Syntax highlights */
+/* Syntax highlights — CodeMirror 6 plus legacy editor compatibility */
+.markdown-source-view.mod-cm6 .cm-comment,
 .cm-s-obsidian span.cm-comment { color: var(--code-comment); font-style: italic; }
+.markdown-source-view.mod-cm6 .cm-string,
 .cm-s-obsidian span.cm-string { color: #34d399; }
+.markdown-source-view.mod-cm6 .cm-number,
 .cm-s-obsidian span.cm-number { color: #e2a861; }
+.markdown-source-view.mod-cm6 .cm-keyword,
 .cm-s-obsidian span.cm-keyword { color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 10%)); font-weight: 500; }
+.markdown-source-view.mod-cm6 .cm-variable,
 .cm-s-obsidian span.cm-variable { color: var(--text-normal); }
+.markdown-source-view.mod-cm6 .cm-operator,
 .cm-s-obsidian span.cm-operator { color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); }
+.markdown-source-view.mod-cm6 .cm-property,
 .cm-s-obsidian span.cm-property { color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 20%)); }
 
 /* Syntax highlights — darkened for the light paper background */
+.theme-light .markdown-source-view.mod-cm6 .cm-string,
 .theme-light .cm-s-obsidian span.cm-string { color: #2e7d4f; }
+.theme-light .markdown-source-view.mod-cm6 .cm-number,
 .theme-light .cm-s-obsidian span.cm-number { color: #96621f; }
+.theme-light .markdown-source-view.mod-cm6 .cm-keyword,
 .theme-light .cm-s-obsidian span.cm-keyword { color: hsl(var(--accent-h), calc(var(--accent-s) * 0.55), 26%); }
+.theme-light .markdown-source-view.mod-cm6 .cm-operator,
 .theme-light .cm-s-obsidian span.cm-operator { color: hsl(var(--accent-h), calc(var(--accent-s) * 0.55), 30%); }
+.theme-light .markdown-source-view.mod-cm6 .cm-property,
 .theme-light .cm-s-obsidian span.cm-property { color: hsl(var(--accent-h), calc(var(--accent-s) * 0.55), 24%); }
 
 /* ============================================================
